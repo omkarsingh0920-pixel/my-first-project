@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      nav {
+        height: 50px;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background-color: #1f6fa3;
+      }
+      .nav-left a {
+        text-decoration: none;
+        color: white;
+        margin-right: 15px;
+        padding: 8px 14px;
+        border-radius: 6px;
+        background-color: rgba(255, 255, 255, 0.15);
+        font-weight: 500;
+      }
+
+      .atag a,
+      label {
+        color: black;
+        text-decoration: none;
+        display: inline-block;
+        height: 20px;
+        width: 45px;
+        background-color: rgb(137, 87, 11);
+        padding: 5px;
+        margin-top: 10px;
+        margin-left: 10px;
+        border-radius: 10px;
+      }
+      .atag input {
+        height: 20px;
+        border-radius: 10px;
+        margin-left: 1020px;
+      }
+      h2 {
+        background-color: #1f6fa3;
+        height: 100px;
+        width: 300px;
+        margin: 40px 0 20px;
+        font-size: 28px;
+        text-align: center;
+      }
+      .add {
+        background-color: #28a745;
+        color: whitesmoke;
+        text-decoration: none;
+        display: block;
+        height: 35px;
+        width: 200px;
+        margin: 20px auto;
+        padding-top: 8px;
+        font-size: 20px;
+        cursor: pointer;
+      }
+      table {
+        margin: 30px auto;
+        border-collapse: collapse;
+        width: 70%;
+        background-color: whitesmoke;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      }
+      table tr {
+        height: 50px;
+        border: 2px solid black;
+      }
+      th td {
+        padding: 12px 15px;
+        text-align: left;
+      }
+      th {
+        background-color: #1f6fa3;
+      }
+      tr:nth-child(even) {
+        background-color: #f2f6f9;
+      }
+      tr:hover {
+        background-color: #bae6ec;
+      }
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #c1d8dd;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="atag">
+        <a href="">Home</a>
+        <a href="">About</a>
+        <a href="" style="width: 85px">Contact Us</a>
+        <input type="text" placeholder="Search here" />
+        <label for="">Search</label>
+      </div>
+    </nav>
+    <center>
+      <h2>Employee Management</h2>
+      <a class="add" href="{% url 'add_employee' %}">Add Employee</a>
+
+      <table border="1">
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Department</th>
+          <th>Salary</th>
+        </tr>
+        {% for e in employees %}
+        <tr>
+          <td>{{ e.name }}</td>
+          <td>{{ e.email }}</td>
+          <td>{{ e.department }}</td>
+          <td>₹ {{ e.salary }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </center>
+  </body>
+</html>
